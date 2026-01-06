@@ -1,97 +1,187 @@
-This is a new [**React Native**](https://reactnative.dev) project, bootstrapped using [`@react-native-community/cli`](https://github.com/react-native-community/cli).
+This is a [**React Native**](https://reactnative.dev) playground app for experimenting with the **Buoy devtools** stack and storage tools.
 
-# Getting Started
+It demonstrates:
 
-> **Note**: Make sure you have completed the [Set Up Your Environment](https://reactnative.dev/docs/set-up-your-environment) guide before proceeding.
+- **Buoy Floating DevTools** from `@buoy-gg/core`
+- **Network + React Query tools** using `@buoy-gg/network` and `@buoy-gg/react-query`
+- **Storage tools** from `@buoy-gg/storage` with:
+  - AsyncStorage (`@react-native-async-storage/async-storage`)
+  - MMKV (`react-native-mmkv`) registered with the Buoy storage devtools
+- **REST API demo** using [`restful-api.dev`](https://restful-api.dev) for GET and POST examples
 
-## Step 1: Start Metro
+---
 
-First, you will need to run **Metro**, the JavaScript build tool for React Native.
+## Getting started
 
-To start the Metro dev server, run the following command from the root of your React Native project:
+> **Prerequisite**: Complete the official [Set Up Your Environment](https://reactnative.dev/docs/set-up-your-environment) guide first.
+
+### Install dependencies
+
+From the project root:
 
 ```sh
-# Using npm
-npm start
+# Using yarn (recommended)
+yarn
 
-# OR using Yarn
-yarn start
+# OR using npm
+npm install
 ```
 
-## Step 2: Build and run your app
-
-With Metro running, open a new terminal window/pane from the root of your React Native project, and use one of the following commands to build and run your Android or iOS app:
-
-### Android
+If you add or change native dependencies, also install CocoaPods for iOS:
 
 ```sh
-# Using npm
-npm run android
-
-# OR using Yarn
-yarn android
-```
-
-### iOS
-
-For iOS, remember to install CocoaPods dependencies (this only needs to be run on first clone or after updating native deps).
-
-The first time you create a new project, run the Ruby bundler to install CocoaPods itself:
-
-```sh
-bundle install
-```
-
-Then, and every time you update your native dependencies, run:
-
-```sh
+cd ios
+bundle install        # first time only
 bundle exec pod install
+cd ..
 ```
 
-For more information, please visit [CocoaPods Getting Started guide](https://guides.cocoapods.org/using/getting-started.html).
+### Start Metro
 
 ```sh
-# Using npm
-npm run ios
+# Yarn
+yarn start
 
-# OR using Yarn
-yarn ios
+# OR npm
+npm start
 ```
 
-If everything is set up correctly, you should see your new app running in the Android Emulator, iOS Simulator, or your connected device.
+### Run the app
 
-This is one way to run your app — you can also build it directly from Android Studio or Xcode.
+- **Android**
 
-## Step 3: Modify your app
+  ```sh
+  yarn android
+  # or: npm run android
+  ```
 
-Now that you have successfully run the app, let's make changes!
+- **iOS**
 
-Open `App.tsx` in your text editor of choice and make some changes. When you save, your app will automatically update and reflect these changes — this is powered by [Fast Refresh](https://reactnative.dev/docs/fast-refresh).
+  ```sh
+  yarn ios
+  # or: npm run ios
+  ```
 
-When you want to forcefully reload, for example to reset the state of your app, you can perform a full reload:
+When everything is set up correctly, you should see the **“Buoy DevTools Demo”** screen.
 
-- **Android**: Press the <kbd>R</kbd> key twice or select **"Reload"** from the **Dev Menu**, accessed via <kbd>Ctrl</kbd> + <kbd>M</kbd> (Windows/Linux) or <kbd>Cmd ⌘</kbd> + <kbd>M</kbd> (macOS).
-- **iOS**: Press <kbd>R</kbd> in iOS Simulator.
+---
 
-## Congratulations! :tada:
+## What this demo app does
 
-You've successfully run and modified your React Native App. :partying_face:
+### Buoy Floating DevTools
 
-### Now what?
+The main screen renders `FloatingDevTools` (from `@buoy-gg/core`) with:
 
-- If you want to add this new React Native code to an existing application, check out the [Integration guide](https://reactnative.dev/docs/integration-with-existing-apps).
-- If you're curious to learn more about React Native, check out the [docs](https://reactnative.dev/docs/getting-started).
+- **Environment badge** (set to `"dev"`)
+- **Quick tools** in the floating row:
+  - `environment`
+  - `query-wifi-toggle`
+  - `storage`
+  - `network`
+  - `query`
+- **Dial tools**:
+  - `env`
+  - `network`
+  - `storage`
+  - `query`
+  - `highlight-updates-modal`
 
-# Troubleshooting
+You can open the devtools bubble, switch tools, and inspect live data while you interact with the app.
 
-If you're having issues getting the above steps to work, see the [Troubleshooting](https://reactnative.dev/docs/troubleshooting) page.
+### REST API demo (`restful-api.dev`)
 
-# Learn More
+The `DemoQuery` component uses **TanStack React Query** to load a list of objects from `https://api.restful-api.dev/objects`, as described in the docs at [`restful-api.dev`](https://restful-api.dev).
 
-To learn more about React Native, take a look at the following resources:
+- **GET example**:
 
-- [React Native Website](https://reactnative.dev) - learn more about React Native.
-- [Getting Started](https://reactnative.dev/docs/environment-setup) - an **overview** of React Native and how setup your environment.
-- [Learn the Basics](https://reactnative.dev/docs/getting-started) - a **guided tour** of the React Native **basics**.
-- [Blog](https://reactnative.dev/blog) - read the latest official React Native **Blog** posts.
-- [`@facebook/react-native`](https://github.com/facebook/react-native) - the Open Source; GitHub **repository** for React Native.
+  - Query key: `['restful-objects']`
+  - Endpoint: `GET https://api.restful-api.dev/objects`
+  - UI: a list of item names and a **“Refetch”** button
+  - You can inspect these requests in:
+    - Buoy **Network** tool
+    - Buoy **React Query** tool
+
+- **POST example**:
+
+  - Triggered by the **“Create random MacBook”** button
+  - Endpoint: `POST https://api.restful-api.dev/objects`
+  - Payload shape:
+
+    ```json
+    {
+      "name": "Apple MacBook Pro 16",
+      "data": {
+        "year": 2019,
+        "price": 1849.99,
+        "CPU model": "Intel Core i9",
+        "Hard disk size": "1 TB"
+      }
+    }
+    ```
+
+  - The code randomizes the `year` and `price` for each request.
+  - The POST is implemented as a **React Query mutation**, which:
+    - Returns the created object’s `id` and `name`
+    - Invalidates the `['restful-objects']` query so the list refreshes
+
+### AsyncStorage demo
+
+The `AsyncStorageExample` component shows a simple counter stored in AsyncStorage:
+
+- Seeded on first mount with:
+  - `@demo/session` — simple JSON object
+  - `@demo/counter` — initial value `"1"`
+- Button **“Increase counter”**:
+  - Reads `@demo/counter`
+  - Increments it and writes it back
+
+You can inspect and edit these keys via the Buoy **Storage** tool (AsyncStorage tab).
+
+### MMKV demo + Buoy storage integration
+
+The app also demonstrates **MMKV** integration and Buoy’s MMKV tooling:
+
+- A default MMKV instance is created and **registered**:
+
+  ```ts
+  const storage = new MMKV();
+  // @ts-ignore – Buoy expects an MMKV-compatible interface
+  registerMMKVInstance('mmkv.default', storage);
+  ```
+
+- `MMKVExample`:
+  - Reads the value of `@demo/mmkvCounter` from MMKV
+  - Shows it on screen
+  - Button **“Increase MMKV counter”** increments and persists it
+
+In the Buoy **Storage** tool you should now see:
+
+- The `mmkv.default` instance listed
+- The `@demo/mmkvCounter` key updating in real time
+
+---
+
+## Files of interest
+
+- **`App.tsx`**: All demo logic lives here:
+  - React Query GET/POST demos
+  - AsyncStorage and MMKV examples
+  - Floating devtools configuration
+- **`package.json`**:
+  - Buoy packages: `@buoy-gg/core`, `@buoy-gg/network`, `@buoy-gg/react-query`, `@buoy-gg/storage`, `@buoy-gg/env`, `@buoy-gg/highlight-updates`
+  - Storage packages: `@react-native-async-storage/async-storage`, `react-native-mmkv`
+
+---
+
+## Troubleshooting
+
+- **Metro / build issues**: Follow the official [React Native troubleshooting](https://reactnative.dev/docs/troubleshooting) guide.
+- **MMKV not detected**:
+  - Ensure `react-native-mmkv` is installed and linked.
+  - Rebuild the native app after adding MMKV.
+  - Confirm the Buoy Storage tool shows the `mmkv.default` instance.
+- **REST API failures**:
+  - Check your device/emulator has network access.
+  - Verify `https://api.restful-api.dev/objects` is reachable (see examples on [`restful-api.dev`](https://restful-api.dev)).
+
+If you run into anything unclear in the README or the demo, you can open `App.tsx` and adjust the examples as needed.
